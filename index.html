@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>بازی حافظه</title>
+  </head>
+  <body>
+    <div class="app-container">
+      <h1>بازی حافظه</h1>
+      <p id="status">روی کارت‌ها کلیک کنید تا جفت‌ها را پیدا کنید</p>
+      <div id="game-board" class="game-board"></div>
+      <button id="restart-button" class="restart-button">شروع مجدد</button>
+    </div>
+    <script>
+      // Register service worker for offline support
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker
+            .register('service-worker.js')
+            .catch((err) => console.error('ServiceWorker registration failed: ', err));
+        });
+      }
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
